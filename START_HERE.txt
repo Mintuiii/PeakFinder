@@ -1,0 +1,66 @@
+PEAK FINDER 1.0 - START HERE
+============================
+
+WINDOWS - NORMAL RUN
+1. Extract the entire project. Do not run files from the ZIP preview.
+2. Install Python 3.11 or newer with Add Python to PATH enabled.
+3. Double-click setup.bat once.
+4. Double-click run.bat whenever you want to use Peak Finder.
+5. Complete Settings with your osu! OAuth client ID, client secret, numeric
+   user ID, tracked modes, and star threshold.
+6. Let the tutorial open on first launch. Check Do not show this guide on
+   startup to suppress it later; Help can always reopen it.
+7. Run Start first import once.
+8. Use Check recent plays for normal daily use.
+9. Use Add missed score when a stable play is too old for recent history.
+
+STABLE-ONLY RULE
+A score is accepted only when the osu! API returns a non-null legacy score ID.
+Verified stable records carry the normalized CL marker. Lazer scores are
+rejected even when Classic was selected manually.
+
+STAR-RATING DISPLAY
+Visible SR is floored to one decimal:
+
+  10.97 becomes 10.9
+
+The exact value remains stored and is used for filtering, sorting, and peak
+selection. CSV exports include both star_rating and star_rating_exact.
+
+FULL-HISTORY IMPORT
+The first import has a fast planning stage and a slower individual-score stage.
+Each stage has its own ETA. Stop safely preserves completed checkpoints and
+cached difficulty results. Starting the import again resumes by reusing that
+saved work.
+
+MOD EXCLUSIONS
+Settings has separate switches for NF, EZ, and HT. Turning a filter on applies
+locally. Turning one off can require Refresh stable history because excluded
+plays may never have been stored.
+
+VISUAL WORKSPACE
+- Click a chart bar, point, segment, day, rank, mod set, mode, or artist.
+- One matching score opens its complete score details immediately.
+- Multiple scores open a searchable drawer with summaries and sorting.
+- Use - and + to resize the whole app, including score lists and tables.
+- Fullscreen and window resizing cause the layout to reflow automatically.
+- Display settings include canvas width, density, background, accent, and theme.
+
+EXPORTS AND BACKUPS
+- Home > Export visual report creates one interactive standalone HTML file.
+- Scores > Export CSV creates a timestamped CSV and reports its exact path.
+- Settings > Export backup creates a .pfbackup for another installation or
+  computer. The OAuth client secret is excluded.
+
+PORTABLE WINDOWS EXE
+1. Double-click build_portable_exe.bat on Windows.
+2. Run dist\PeakFinder-Portable.exe.
+3. Keep PeakFinder-Portable.exe and the generated PeakFinderData folder
+   together when moving the app.
+
+The finished portable EXE does not need run.bat, Python, Node.js, or the source
+folder on the computer where it is used.
+
+Full documentation: README.md
+Portable build guide: PORTABLE-EXE.txt
+Release history: CHANGELOG.md

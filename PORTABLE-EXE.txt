@@ -1,0 +1,48 @@
+PEAK FINDER 1.0 - PORTABLE WINDOWS EXE
+======================================
+
+WHAT IT CREATES
+The included builder creates one Windows executable that starts Peak Finder
+without run.bat. Its working data stays in a PeakFinderData folder next to the
+EXE, which makes the pair movable.
+
+BUILD IT ON WINDOWS
+1. Extract the complete Peak Finder project.
+2. Install Python 3.11 or newer and enable Add Python to PATH.
+3. Double-click build_portable_exe.bat.
+4. Wait for the build to finish.
+5. Open:
+
+     dist\PeakFinder-Portable.exe
+
+The first build downloads Python build dependencies. A native Windows EXE must
+be built on Windows; a Linux or macOS build cannot be renamed into a Windows
+program.
+
+NODE.JS
+The project includes frontend\dist, so the portable builder does not need
+Node.js in normal use. If those compiled assets were removed or changed, run
+build_frontend.bat first. Rebuilding the frontend requires Node.js.
+
+MOVING THE APP
+After the EXE has been run, keep these together:
+
+  PeakFinder-Portable.exe
+  PeakFinderData\
+
+Move or copy both. PeakFinderData contains the database, exports, temporary
+backup work, and settings used by this portable copy.
+
+MOVING EXISTING DATA
+Use Settings > Export backup to create a .pfbackup, then restore it in the
+portable copy. The OAuth client secret is intentionally excluded and must be
+entered again.
+
+WINDOWS WARNINGS
+A locally built unsigned EXE may trigger Microsoft Defender SmartScreen. Check
+that the file came from your own build folder, then use Windows' normal More
+info / Run anyway flow only when you trust the source package.
+
+APP ICON
+The builder embeds assets\peak-finder.ico. No developer, company, or personal
+identity is embedded in the icon metadata.
